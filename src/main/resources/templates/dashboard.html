@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Inventory</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="/" class="topbar-brand">
+            <span class="topbar-brand-icon">&#8986;</span>
+            Inventory
+        </a>
+        <a href="/add" class="btn btn-primary btn-sm">
+            <span class="btn-icon">+</span> Add Item
+        </a>
+    </div>
+</header>
+
+<main class="content">
+
+    <!-- Flash messages -->
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="page-header">
+        <h1 class="page-title">Inventory Dashboard</h1>
+    </div>
+
+    <!-- Stat bar -->
+    <div class="stat-bar">
+        <div class="stat-card">
+            <div class="stat-card-label">Total Items</div>
+            <div class="stat-card-value" th:text="${totalItems}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-label">Total Stock</div>
+            <div class="stat-card-value" th:text="${totalStock}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-label">Low Stock (&lt; 10)</div>
+            <div class="stat-card-value" th:text="${lowStockCount}">0</div>
+        </div>
+    </div>
+
+    <!-- Items table -->
+    <div th:if="${not #lists.isEmpty(items)}" class="data-table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th class="col-id">#</th>
+                    <th>Item Name</th>
+                    <th class="col-qty">Qty</th>
+                    <th>Status</th>
+                    <th class="col-actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${items}"
+                    th:classappend="${item.quantity lt 10} ? 'row-low-stock'">
+                    <td class="col-id" th:text="${item.id}">1</td>
+                    <td>
+                        <strong th:text="${item.name}">Item Name</strong>
+                    </td>
+                    <td class="col-qty" th:text="${item.quantity}">0</td>
+                    <td>
+                        <span th:if="${item.quantity lt 10}" class="low-stock-badge">Low Stock</span>
+                        <span th:unless="${item.quantity lt 10}"
+                              style="color: #2e7d32; font-weight: 500; font-size: 0.8125rem;">In Stock</span>
+                    </td>
+                    <td class="col-actions">
+                        <a th:href="@{/edit/{id}(id=${item.id})}"
+                           class="btn btn-secondary btn-sm">Edit</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Empty state -->
+    <div th:if="${#lists.isEmpty(items)}" class="empty-state">
+        <div class="empty-state-icon">&#128230;</div>
+        <p class="empty-state-text">No inventory items yet. Add one to get started.</p>
+        <a href="/add" class="btn btn-primary">
+            <span class="btn-icon">+</span> Add Your First Item
+        </a>
+    </div>
+
+</main>
+
+<footer class="footer">
+    Inventory App &mdash; cenius
+</footer>
+
+</body>
+</html>

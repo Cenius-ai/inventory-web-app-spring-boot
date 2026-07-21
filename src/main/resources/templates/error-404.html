@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Page Not Found — Inventory</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="/" class="topbar-brand">
+            <span class="topbar-brand-icon">&#8986;</span>
+            Inventory
+        </a>
+    </div>
+</header>
+
+<main class="content">
+    <div style="text-align: center; padding: var(--space-2xl) var(--space-lg);">
+        <div style="font-size: 4rem; margin-bottom: var(--space-md); opacity: 0.3;">404</div>
+        <h1 style="font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; margin-bottom: var(--space-sm);">Page Not Found</h1>
+        <p style="color: var(--ink-secondary); margin-bottom: var(--space-lg);">The page you are looking for does not exist.</p>
+        <a href="/" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+</main>
+
+</body>
+</html>
