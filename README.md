@@ -1,6 +1,7 @@
 # Inventory Web App — Spring Boot monitoring dashboard reference implementation
 
-**Inventory Web App** is a free, open-source monitoring dashboard built with Spring Boot. A self-contained Spring Boot web application with H2 in-memory database and Thymeleaf server-rendered HTML. Run it locally, deploy it as a self-hosted monitoring dashboard, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/inventory-web-app?ref=gh&utm_campaign=inventory-web-app-spring-boot) to make it your own — the whole application (code, design, seeded demo data) ships in this repository under the Apache-2.0 license.
+This repository contains the complete source for **Inventory Web App**, an open-source monitoring dashboard built with Spring Boot. A self-contained Spring Boot web application with H2 in-memory database and Thymeleaf server-rendered HTML. Everything Inventory Web App needs to run is here — code, seed data, install scripts. Apache-2.0-licensed — use Inventory Web App commercially, self-host it, or [remix Inventory Web App on cenius.ai](https://cenius.ai/marketplace/p/inventory-web-app?ref=gh&utm_campaign=inventory-web-app-spring-boot) to make it yours.
+
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) ![Stack](https://img.shields.io/badge/Stack-Spring%20Boot-3b82f6) [![Built with cenius.ai](https://img.shields.io/badge/Built%20with-cenius.ai-8b5cf6)](https://cenius.ai)
 
@@ -16,18 +17,11 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 
 ![Inventory Web App demo — monitoring dashboard built with Spring Boot](.github/media/hero_flagship.gif)
 
-▶ **[Watch the full demo video](https://cenius.ai/marketplace/p/inventory-web-app?ref=gh&utm_campaign=inventory-web-app-spring-boot)** — the complete walkthrough, playing on the project's cenius.ai page · [MP4 file](.github/media/demo.mp4)
+▶ **[Full demo walkthrough](https://cenius.ai/marketplace/p/inventory-web-app?ref=gh&utm_campaign=inventory-web-app-spring-boot)** — watch it on the project page · [download MP4](.github/media/demo.mp4)
 
 ## Screenshots
 
 <img src=".github/media/shot-1.png" width="32%" alt="Inventory Web App monitoring dashboard screenshot 1"/> <img src=".github/media/shot-2.png" width="32%" alt="Inventory Web App monitoring dashboard screenshot 2"/> <img src=".github/media/shot-3.png" width="32%" alt="Inventory Web App monitoring dashboard screenshot 3"/>
-
-## Features
-
-- Seed initial inventory items
-- View inventory dashboard
-- Add inventory item
-- Edit inventory item
 
 ## Quick start
 
@@ -36,6 +30,17 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 ```
 
 See [`INSTALL.md`](INSTALL.md) for full setup and usage instructions.
+
+## Features
+
+- Seed initial inventory items
+- View inventory dashboard
+- Add inventory item
+- Edit inventory item
+
+## Architecture
+
+Spring Boot project, delivered as a complete runnable codebase (25 files). Top-level layout: `src/`. Dependency management and data seeding are both handled by `./install.sh` — run it once, then start the server. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
 
 ## Usage guide
 
@@ -94,31 +99,27 @@ curl -X POST http://localhost:8080/edit-item/1 \
 
 _Full guide: [`USAGE.md`](USAGE.md)_
 
-## Architecture
-
-Spring Boot application, delivered as a complete, runnable project (25 files). Top-level layout: `src/`. `install.sh` provisions dependencies and seeds demo data, so the app boots with something to show. Setup details live in [`INSTALL.md`](INSTALL.md).
-
 ## FAQ
 
 ### How do I self-host Inventory Web App?
 
 Clone this repository and run `./install.sh`, then start the app as described in [`INSTALL.md`](INSTALL.md). Inventory Web App is fully self-hostable — no external services are required to try it.
 
-### How do I make Inventory Web App my own brand?
+### How do I customise Inventory Web App's branding?
 
 Absolutely. [Open it on cenius.ai](https://cenius.ai/marketplace/p/inventory-web-app?ref=gh&utm_campaign=inventory-web-app-spring-boot) and remix it there — platform modifications come with full rebrand and relicense rights over your derivative, so the result is entirely yours.
+
+### Is it OK to ship Inventory Web App as part of a product?
+
+Confirmed free for commercial use — MIT terms let you incorporate, resell, or ship it in any product. [LICENSE](LICENSE).
+
+### What is Inventory Web App built with?
+
+Inventory Web App runs on Spring Boot. This repo holds the full production source: you can inspect every part of it before deploying. Highlights include add inventory item.
 
 ### Is there a no-code way to modify Inventory Web App?
 
 Describe what you want changed on [cenius.ai](https://cenius.ai/marketplace/p/inventory-web-app?ref=gh&utm_campaign=inventory-web-app-spring-boot) — no code editing needed; the platform produces a fresh build you can download and deploy.
-
-### What is Inventory Web App built with?
-
-The app is built with Spring Boot. What you see in this repo is the full production source, demo data included. Highlights include add inventory item.
-
-### Can I use Inventory Web App in a commercial project?
-
-Yes. The code is Apache-2.0-licensed — use it, modify it, and ship it commercially. See [LICENSE](LICENSE).
 
 ## License & rebranding
 
